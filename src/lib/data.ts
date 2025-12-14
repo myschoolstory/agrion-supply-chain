@@ -1,0 +1,211 @@
+import { Facility, TransportRoute } from './types'
+
+export const facilities: Facility[] = [
+  {
+    id: 'fac-1',
+    name: 'Agrion Central Processing',
+    type: 'biomass_facility',
+    lat: 39.7392,
+    lng: -104.9903,
+    capacity: 250,
+    utilizationRate: 84,
+    redundancyScore: 95,
+    seasons: ['spring', 'summer', 'fall', 'winter'],
+    connectedTo: ['fs-1', 'fs-2', 'st-1']
+  },
+  {
+    id: 'fac-2',
+    name: 'Northern Energy Hub',
+    type: 'biomass_facility',
+    lat: 41.8781,
+    lng: -87.6298,
+    capacity: 180,
+    utilizationRate: 81,
+    redundancyScore: 88,
+    seasons: ['spring', 'summer', 'fall', 'winter'],
+    connectedTo: ['fs-3', 'fs-4', 'st-2']
+  },
+  {
+    id: 'fac-3',
+    name: 'Midwest Bio Center',
+    type: 'biomass_facility',
+    lat: 41.2565,
+    lng: -95.9345,
+    capacity: 210,
+    utilizationRate: 86,
+    redundancyScore: 92,
+    seasons: ['spring', 'summer', 'fall', 'winter'],
+    connectedTo: ['fs-5', 'fs-6', 'st-3']
+  },
+  {
+    id: 'fac-4',
+    name: 'Southeast Power Plant',
+    type: 'biomass_facility',
+    lat: 33.7490,
+    lng: -84.3880,
+    capacity: 195,
+    utilizationRate: 79,
+    redundancyScore: 85,
+    seasons: ['spring', 'summer', 'fall', 'winter'],
+    connectedTo: ['fs-7', 'fs-8', 'st-4']
+  },
+  {
+    id: 'fs-1',
+    name: 'Rocky Mountain Forestry',
+    type: 'feedstock_source',
+    lat: 39.5501,
+    lng: -105.7821,
+    capacity: 120,
+    utilizationRate: 72,
+    redundancyScore: 78,
+    seasons: ['spring', 'summer', 'fall'],
+    connectedTo: ['fac-1']
+  },
+  {
+    id: 'fs-2',
+    name: 'Plains Agricultural Co-op',
+    type: 'feedstock_source',
+    lat: 40.0150,
+    lng: -105.2705,
+    capacity: 95,
+    utilizationRate: 88,
+    redundancyScore: 82,
+    seasons: ['summer', 'fall'],
+    connectedTo: ['fac-1']
+  },
+  {
+    id: 'fs-3',
+    name: 'Great Lakes Biomass',
+    type: 'feedstock_source',
+    lat: 42.3314,
+    lng: -83.0458,
+    capacity: 105,
+    utilizationRate: 76,
+    redundancyScore: 80,
+    seasons: ['spring', 'summer', 'fall'],
+    connectedTo: ['fac-2']
+  },
+  {
+    id: 'fs-4',
+    name: 'Wisconsin Wood Products',
+    type: 'feedstock_source',
+    lat: 43.0389,
+    lng: -87.9065,
+    capacity: 88,
+    utilizationRate: 84,
+    redundancyScore: 86,
+    seasons: ['spring', 'summer', 'fall', 'winter'],
+    connectedTo: ['fac-2']
+  },
+  {
+    id: 'fs-5',
+    name: 'Iowa Corn Belt Residue',
+    type: 'feedstock_source',
+    lat: 41.5868,
+    lng: -93.6250,
+    capacity: 115,
+    utilizationRate: 91,
+    redundancyScore: 88,
+    seasons: ['fall', 'winter'],
+    connectedTo: ['fac-3']
+  },
+  {
+    id: 'fs-6',
+    name: 'Nebraska Agriculture Alliance',
+    type: 'feedstock_source',
+    lat: 40.8258,
+    lng: -96.6852,
+    capacity: 102,
+    utilizationRate: 79,
+    redundancyScore: 84,
+    seasons: ['summer', 'fall'],
+    connectedTo: ['fac-3']
+  },
+  {
+    id: 'fs-7',
+    name: 'Georgia Timber Supply',
+    type: 'feedstock_source',
+    lat: 32.0809,
+    lng: -81.0912,
+    capacity: 98,
+    utilizationRate: 82,
+    redundancyScore: 79,
+    seasons: ['spring', 'summer', 'fall', 'winter'],
+    connectedTo: ['fac-4']
+  },
+  {
+    id: 'fs-8',
+    name: 'Appalachian Forest Products',
+    type: 'feedstock_source',
+    lat: 35.5951,
+    lng: -82.5515,
+    capacity: 92,
+    utilizationRate: 77,
+    redundancyScore: 81,
+    seasons: ['spring', 'summer', 'fall'],
+    connectedTo: ['fac-4']
+  },
+  {
+    id: 'st-1',
+    name: 'Denver Regional Storage',
+    type: 'storage',
+    lat: 39.7619,
+    lng: -104.8811,
+    capacity: 180,
+    utilizationRate: 65,
+    redundancyScore: 90,
+    seasons: ['spring', 'summer', 'fall', 'winter'],
+    connectedTo: ['fac-1']
+  },
+  {
+    id: 'st-2',
+    name: 'Chicago Distribution Center',
+    type: 'storage',
+    lat: 41.8369,
+    lng: -87.6847,
+    capacity: 165,
+    utilizationRate: 71,
+    redundancyScore: 87,
+    seasons: ['spring', 'summer', 'fall', 'winter'],
+    connectedTo: ['fac-2']
+  },
+  {
+    id: 'st-3',
+    name: 'Omaha Logistics Hub',
+    type: 'storage',
+    lat: 41.2524,
+    lng: -96.0422,
+    capacity: 155,
+    utilizationRate: 68,
+    redundancyScore: 89,
+    seasons: ['spring', 'summer', 'fall', 'winter'],
+    connectedTo: ['fac-3']
+  },
+  {
+    id: 'st-4',
+    name: 'Atlanta Storage Facility',
+    type: 'storage',
+    lat: 33.7490,
+    lng: -84.2877,
+    capacity: 145,
+    utilizationRate: 63,
+    redundancyScore: 85,
+    seasons: ['spring', 'summer', 'fall', 'winter'],
+    connectedTo: ['fac-4']
+  }
+]
+
+export const transportRoutes: TransportRoute[] = [
+  { id: 'r-1', from: 'fs-1', to: 'fac-1', distance: 42, active: true },
+  { id: 'r-2', from: 'fs-2', to: 'fac-1', distance: 38, active: true },
+  { id: 'r-3', from: 'fac-1', to: 'st-1', distance: 15, active: true },
+  { id: 'r-4', from: 'fs-3', to: 'fac-2', distance: 55, active: true },
+  { id: 'r-5', from: 'fs-4', to: 'fac-2', distance: 31, active: true },
+  { id: 'r-6', from: 'fac-2', to: 'st-2', distance: 12, active: true },
+  { id: 'r-7', from: 'fs-5', to: 'fac-3', distance: 28, active: true },
+  { id: 'r-8', from: 'fs-6', to: 'fac-3', distance: 47, active: true },
+  { id: 'r-9', from: 'fac-3', to: 'st-3', distance: 18, active: true },
+  { id: 'r-10', from: 'fs-7', to: 'fac-4', distance: 62, active: true },
+  { id: 'r-11', from: 'fs-8', to: 'fac-4', distance: 51, active: true },
+  { id: 'r-12', from: 'fac-4', to: 'st-4', distance: 9, active: true }
+]
